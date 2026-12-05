@@ -9,7 +9,7 @@ redirect_from:
   - /about.html
 ---
 
-<section class="home-hero">
+<section class="home-hero" id="home-intro">
   <h1 class="home-hero__name">{{ site.author.name }}</h1>
   <div class="about-bio">
     <p class="home-hero__lede">
@@ -34,5 +34,5 @@ redirect_from:
     </div>
     <a class="home-view-all" href="{{ site.baseurl }}/research/">View all research <span aria-hidden="true">→</span></a>
   </div>
-  {% include research.html featured_only=true compact=true minimal=true scrollable=false show_filters=false show_notation=true %}
+  {% include research.html featured_only=true compact=true minimal=true scrollable=false show_filters=false show_notation=false %}
 </section>

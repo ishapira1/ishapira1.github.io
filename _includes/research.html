@@ -58,7 +58,7 @@
           {% assign venue_display = publication.venue | append: " · " | append: publication_year %}
         {% endunless %}
       {% endif %}
-      <article class="minimal-paper">
+      <article class="minimal-paper" id="paper-{{ publication.id | escape }}">
         <h3 class="minimal-paper__title">
           {% if primary_link %}
             <a href="{{ primary_link_href }}" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
@@ -66,13 +66,10 @@
             {{ publication.title }}
           {% endif %}
         </h3>
-        <p class="minimal-paper__authors">{{ publication.authors_html }}</p>
+        <p class="minimal-paper__authors">{% if show_notation %}{{ publication.authors_html }}{% else %}{{ publication.authors_html | remove: '<span class="auth-marker">(α)</span>' | remove: '<span class="auth-marker">(r)</span>' | remove: '<sup>†</sup>' | remove: '<sup>‡</sup>' | remove: '<sup>*</sup>' | strip }}{% endif %}</p>
         <div class="minimal-paper__meta">
           <div class="minimal-paper__details">
             <span class="minimal-paper__venue">{{ venue_display }}</span>
-            {% if publication.recognition and publication.recognition.label %}
-              <span class="minimal-paper__recognition">{{ publication.recognition.label }}{% if publication.recognition.detail %} · {{ publication.recognition.detail }}{% endif %}</span>
-            {% endif %}
           </div>
           {% if primary_link %}
             <a class="minimal-paper__action" href="{{ primary_link_href }}" target="_blank" rel="noopener noreferrer" aria-label="Paper: {{ publication.title | escape }}">Paper <span aria-hidden="true">→</span></a>
@@ -171,8 +168,8 @@
             {{ venue_display }}
           {% endif %}
         </p>
-        {% if publication.note %}
-          <p class="selected-paper__note">{{ publication.note }}</p>
+        {% if publication.note or publication.publication_date %}
+          <p class="selected-paper__note">{{ publication.note | default: publication.publication_date }}</p>
         {% endif %}
         {% if publication.links.size > 1 %}
           <div class="selected-paper__links">
@@ -189,13 +186,22 @@
     {% endfor %}
   </div>
 {% else %}
+{% if scrollable %}
+<div class="research-scroll-guide" id="publication-scroll-guide" hidden>
+  <strong data-paper-count></strong>
+  <span id="publication-scroll-help">Scroll within the list after paper 10.</span>
+  <a data-next-paper>Jump to paper 11 <span aria-hidden="true">↓</span></a>
+</div>
+{% endif %}
 {% if show_notation %}
+<details class="author-notation" open>
+<summary>Author notation</summary>
 <div class="research-notation">
-  <span class="notation-label">Notation:</span>
   <span><span class="auth-marker">(α)</span> authors listed alphabetically; when marked with †, only the co-first authors are listed alphabetically</span>
   <span><span class="auth-marker">†</span> equal contribution</span>
   <span><span class="auth-marker">(r)</span> randomized order among authors marked with †</span>
 </div>
+</details>
 {% endif %}
 
 <div class="research-directory" data-publication-index>
@@ -234,7 +240,7 @@
     </form>
   {% endif %}
 
-  <div class="research-list{% if scrollable %} research-list--scrollable{% endif %}">
+  <div class="research-list"{% if scrollable %} id="publication-list"{% endif %}>
     {% for publication in publications %}
       {% assign has_recognition = false %}
       {% if publication.recognition and publication.recognition.label %}
@@ -257,7 +263,7 @@
         {% endunless %}
       {% endif %}
       {% assign primary_link = publication.links | first %}
-      <article class="research-item selected-paper{% if has_recognition %} selected-paper--spotlight{% endif %}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}">
+      <article class="research-item selected-paper{% if has_recognition %} selected-paper--spotlight{% endif %}" id="paper-{{ publication.id | escape }}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}">
         <div class="selected-paper__meta">
           <div class="selected-paper__meta-main">
             <span class="selected-paper__id">{{ publication.id }}</span>
@@ -306,13 +312,13 @@
             {% endfor %}
           </div>
         {% endif %}
-        {% if publication.note %}
-          <p class="selected-paper__note">{{ publication.note }}</p>
+        {% if publication.note or publication.publication_date %}
+          <p class="selected-paper__note">{{ publication.note | default: publication.publication_date }}</p>
         {% endif %}
       </article>
     {% endfor %}
   </div>
-
+  {% if scrollable %}<p class="publication-continuation" id="after-10-papers" hidden><a data-more-papers></a></p>{% endif %}
   <p class="research-empty" data-publication-empty hidden>No publications match the current filters.</p>
 </div>
 {% endif %}

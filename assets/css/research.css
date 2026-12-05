@@ -1,0 +1,57 @@
+.author-notation { margin: 0 0 1rem; }
+.author-notation summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.author-notation .research-notation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .2rem;
+  margin: .4rem 0 0;
+}
+.author-notation .research-notation > span { grid-column: 1; grid-row: auto; }
+#main .research-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#main .research-list .research-item {
+  min-width: 0;
+  padding: 1.15rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--theme-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#main .research-list .research-item:last-child { border-bottom: 0; }
+#main .research-list .research-item::before { content: none; }
+#publication-list[data-scroll-limited] {
+  grid-auto-rows: max-content;
+  max-height: var(--publication-list-height);
+  overflow-y: hidden;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
+#publication-list[data-scroll-ready] { overflow-y: auto; }
+.research-scroll-guide:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .65rem;
+  margin: .5rem 0 1rem;
+  padding: .45rem .75rem;
+  border-inline-start: 3px solid var(--theme-primary);
+  background: var(--theme-primary-soft);
+  color: var(--theme-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.research-scroll-guide a, .publication-continuation a {
+  color: var(--theme-link);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.research-scroll-guide a { white-space: nowrap; }
+#publication-list:focus-visible, .research-scroll-guide a:focus-visible, .publication-continuation a:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+.publication-continuation { min-height: 1.5em; margin: 0; font-size: 15px; line-height: 1.5; }
+@media print {
+  #publication-list[data-scroll-limited] { max-height: none; overflow: visible; scrollbar-gutter: auto; }
+  .research-scroll-guide, .publication-continuation { display: none !important; }
+}
