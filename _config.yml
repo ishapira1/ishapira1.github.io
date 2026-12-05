@@ -24,7 +24,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image : "/images/id_2024_black.jpeg"
+og_image : "/images/portrait-light.png"
 
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
@@ -48,7 +48,10 @@ analytics:
 # Site Author
 author:
   name             : "Itai Shapira"
-  avatar           : "id_2024_black.jpeg"
+  avatar           : "portrait-light.png"
+  avatar_dark      : "portrait-dark.png"
+  avatar_width     : 500
+  avatar_height    : 463
   bio              : "PhD Candidate in Computer Science at Harvard University"
   location         :
   employer         : "Harvard University"

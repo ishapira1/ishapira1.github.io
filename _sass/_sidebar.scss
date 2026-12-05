@@ -134,6 +134,30 @@
   }
 }
 
+.author__avatar .author__portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--theme-border);
+}
+
+.author__avatar .author__portrait--dark,
+:root[data-theme="dark"] .author__avatar .author__portrait--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .author__avatar .author__portrait--dark {
+  display: block;
+}
+
+.author__avatar--paired:not(.author__avatar--home) {
+  width: clamp(64px, 17vw, 84px);
+  @include breakpoint($large) { width: auto; }
+}
+
 .author__content {
   display: table-cell;
   vertical-align: top;

@@ -187,11 +187,7 @@
   </div>
 {% else %}
 {% if scrollable %}
-<div class="research-scroll-guide" id="publication-scroll-guide" hidden>
-  <strong data-paper-count></strong>
-  <span id="publication-scroll-help">Scroll within the list after paper 10.</span>
-  <a data-next-paper>Jump to paper 11 <span aria-hidden="true">↓</span></a>
-</div>
+<div class="publication-panel publication-panel--large-text">
 {% endif %}
 {% if show_notation %}
 <details class="author-notation" open>
@@ -240,6 +236,13 @@
     </form>
   {% endif %}
 
+  {% if scrollable %}
+  <div class="publication-list-frame">
+    <div class="publication-scrollbar" role="scrollbar" aria-label="Scroll publications" aria-controls="publication-list"
+         aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+      <div class="publication-scrollbar__track"><div class="publication-scrollbar__thumb"></div></div>
+    </div>
+  {% endif %}
   <div class="research-list"{% if scrollable %} id="publication-list"{% endif %}>
     {% for publication in publications %}
       {% assign has_recognition = false %}
@@ -318,7 +321,11 @@
       </article>
     {% endfor %}
   </div>
-  {% if scrollable %}<p class="publication-continuation" id="after-10-papers" hidden><a data-more-papers></a></p>{% endif %}
+  {% if scrollable %}
+  </div>
+  <p class="publication-continuation" id="after-10-papers" hidden><a data-more-papers></a></p>
+  {% endif %}
   <p class="research-empty" data-publication-empty hidden>No publications match the current filters.</p>
 </div>
+{% if scrollable %}</div>{% endif %}
 {% endif %}
