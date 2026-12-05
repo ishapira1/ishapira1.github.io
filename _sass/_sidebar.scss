@@ -137,6 +137,7 @@
 .author__avatar .author__portrait {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
   padding: 0;
   border: 0;
@@ -153,9 +154,10 @@
   display: block;
 }
 
-.author__avatar--paired:not(.author__avatar--home) {
-  width: clamp(64px, 17vw, 84px);
-  @include breakpoint($large) { width: auto; }
+.author__avatar--paired {
+  width: clamp(96px, 30vw, 150px);
+  @include breakpoint($large) { width: 172px; }
+  @include breakpoint($x-large) { width: 240px; }
 }
 
 .author__content {
@@ -171,6 +173,10 @@
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+@media (max-width: 549px) {
+  .sidebar:not(.sidebar--home) .author__content { padding-inline: 12px 8px; }
 }
 
 .author__name {

@@ -73,6 +73,10 @@ $accent-gold: #f2c078;
   margin: 0 0 2.75rem;
 }
 
+.home-hero + .home-section--selected-publications {
+  margin-block-start: var(--bio-to-publications, clamp(48px, 6vw, 64px));
+}
+
 .home-hero__lede {
   max-width: 72ch;
   margin: 0;

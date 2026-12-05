@@ -46,22 +46,22 @@
 .publication-panel--large-text .author-notation { font-size: 17px; }
 .publication-panel--large-text .research-notation { font-size: 16px; line-height: 1.6; }
 
-.publication-list-frame { position: relative; }
-.publication-list-frame[data-has-scrollbar] { padding-inline-end: 28px; }
+.publication-list-frame { position: relative; --paper-gutter: 28px; }
+.publication-list-frame[data-has-scrollbar] { padding-inline-end: var(--paper-gutter); }
 #publication-list[data-scroll-limited] {
   grid-auto-rows: max-content;
   max-height: var(--publication-list-height);
-  overflow-y: hidden;
+  overflow-y: auto;
   overflow-anchor: none;
   scrollbar-width: none;
 }
 #publication-list[data-scroll-limited]::-webkit-scrollbar { display: none; }
-#publication-list[data-scroll-ready] { overflow-y: auto; }
 .publication-scrollbar {
   position: absolute;
-  inset-inline-end: 0;
+  /* Extend the hit area into the outer margin, clear of the paper links. */
+  inset-inline-start: calc(100% - var(--paper-gutter) + var(--rail-offset, 0px));
   top: 0;
-  width: 26px;
+  width: var(--rail-hit-width, 44px);
   touch-action: none;
   user-select: none;
   cursor: pointer;
@@ -70,8 +70,8 @@
 .publication-scrollbar__track {
   position: relative;
   height: 100%;
-  width: 10px;
-  margin-inline: auto;
+  width: var(--rail-width, 12px);
+  margin-inline-start: var(--rail-inset, 8px);
   background: var(--theme-border);
   box-shadow: inset 0 0 0 1px var(--theme-border-strong);
   border-radius: 8px;
@@ -83,7 +83,18 @@
   border-radius: inherit;
   cursor: grab;
 }
-.publication-scrollbar:active, .publication-scrollbar:active .publication-scrollbar__thumb { cursor: grabbing; }
+.publication-scrollbar__thumb::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(0px - var(--rail-inset, 8px));
+  width: var(--rail-hit-width, 44px);
+}
+.publication-scrollbar, .publication-scrollbar__thumb { transition-duration: 0s; }
+.publication-scrollbar:is(:hover, :focus-visible, [data-dragging]) .publication-scrollbar__thumb {
+  box-shadow: 0 0 0 2px var(--theme-primary);
+}
+.publication-scrollbar[data-dragging], .publication-scrollbar[data-dragging] * { cursor: grabbing; }
 .publication-scrollbar:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: -2px; border-radius: 8px; }
 @media (forced-colors: active) {
   .publication-scrollbar__track { background: Canvas; outline: 1px solid CanvasText; }

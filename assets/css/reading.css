@@ -64,6 +64,9 @@ body {
   font-weight: 400;
   line-height: 1.6;
 }
+.minimal-paper__authors, .selected-paper__authors {
+  font-style: italic;
+}
 :is(.minimal-paper__title, .minimal-paper__authors, .minimal-paper__venue, .selected-paper__title, .selected-paper__authors, .selected-paper__venue-line) {
   overflow-wrap: anywhere;
   white-space: normal;
