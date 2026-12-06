@@ -67,6 +67,24 @@ body {
 .minimal-paper__authors, .selected-paper__authors {
   font-style: italic;
 }
+#main :is(.minimal-paper__authors, .selected-paper__authors) strong { font-weight: 700; }
+.project-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .9rem;
+  margin-top: .45rem;
+}
+#main .project-resources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--theme-primary);
+  font: 500 15px/1.5 var(--reading-family);
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+.project-resources a:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
 :is(.minimal-paper__title, .minimal-paper__authors, .minimal-paper__venue, .selected-paper__title, .selected-paper__authors, .selected-paper__venue-line) {
   overflow-wrap: anywhere;
   white-space: normal;

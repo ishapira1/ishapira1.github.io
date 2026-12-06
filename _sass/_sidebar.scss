@@ -155,8 +155,10 @@
 }
 
 .author__avatar--paired {
-  width: clamp(96px, 30vw, 150px);
-  @include breakpoint($large) { width: 172px; }
+  --mobile-portrait: clamp(140px, calc(40vw + 12px), 168px);
+  width: var(--mobile-portrait);
+  min-width: var(--mobile-portrait);
+  @include breakpoint($large) { width: 172px; min-width: 0; }
   @include breakpoint($x-large) { width: 240px; }
 }
 
