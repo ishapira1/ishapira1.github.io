@@ -131,3 +131,26 @@ body {
 @media (max-width: 924px) {
   .sidebar > [itemscope]:has(.author__pronunciation) { grid-template-columns: var(--profile-portrait-width); }
 }
+
+.project-directory .project-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18rem, 45%)), 1fr));
+  gap: 16px;
+}
+#main .project-directory .project-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  box-shadow: none;
+}
+.project-directory .project-item::before { content: none; }
+#main .project-directory .project-item > * { margin: 0; }
+#main .project-directory .project-item > .selected-paper__title { order: 0; line-height: 1.4; }
+#main .project-directory .project-item > .project-description { order: 1; }
+#main .project-directory .project-item > .selected-paper__meta { order: 2; margin-top: auto; padding-top: 6px; }
+#main .project-directory .project-item > .project-resources { order: 3; }
+#main .project-directory .project-resources a { min-height: 32px; }
