@@ -189,16 +189,6 @@
 {% if scrollable %}
 <div class="publication-panel">
 {% endif %}
-{% if show_notation %}
-<details class="author-notation" id="author-notation" open>
-<summary>Author notation</summary>
-<div class="research-notation">
-  <span><span class="auth-marker">(α)</span> authors listed alphabetically; when marked with †, only the co-first authors are listed alphabetically</span>
-  <span><span class="auth-marker">†</span> equal contribution</span>
-  <span><span class="auth-marker">(r)</span> randomized order among authors marked with †</span>
-</div>
-</details>
-{% endif %}
 
 <div class="research-directory" data-publication-index>
   {% if show_filters %}
@@ -236,6 +226,17 @@
     </form>
   {% endif %}
 
+{% if show_notation %}
+<details class="author-notation" id="author-notation" open>
+<summary>Author notation</summary>
+<div class="research-notation">
+  <span><span class="auth-marker">(α)</span> authors listed alphabetically; when marked with †, only the co-first authors are listed alphabetically</span>
+  <span><span class="auth-marker">†</span> equal contribution</span>
+  <span><span class="auth-marker">(r)</span> randomized order among authors marked with †</span>
+</div>
+</details>
+{% endif %}
+
   {% if scrollable %}
   <div class="publication-list-frame">
     <div class="publication-scrollbar" role="scrollbar" aria-label="Scroll publications" aria-controls="publication-list"
@@ -258,45 +259,26 @@
           {% else %}{{ publication.type | replace: "_", " " | capitalize }}
         {% endcase %}
       {% endcapture %}
-      {% assign venue_display = publication.venue %}
-      {% assign publication_year = publication.year | append: "" %}
-      {% if publication.type == "conference" and publication.venue and publication_year != "" %}
-        {% unless publication.venue contains publication_year %}
-          {% assign venue_display = publication.venue | append: " " | append: publication_year %}
-        {% endunless %}
-      {% endif %}
       {% assign primary_link = publication.links | first %}
       <article class="research-item selected-paper paper-row" id="paper-{{ publication.id | escape }}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}">
-        <h2 class="selected-paper__title">
-          {% if primary_link %}
-            {% assign primary_link_href = primary_link.url %}
-            {% unless primary_link.url contains "://" %}
-              {% assign primary_link_href = base_path | append: primary_link.url %}
-            {% endunless %}
-            <a href="{{ primary_link_href }}" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
-          {% else %}
-            {{ publication.title }}
-          {% endif %}
-        </h2>
-        <p class="selected-paper__authors">{{ publication.authors_html }}</p>
-        <p class="selected-paper__venue-line">
-          {% if venue_display %}<span class="citation-venue">{{ venue_display }}</span>{% endif %}
-          {% if publication.publication_date %}
-            <span class="citation-date">{{ publication.publication_date }}</span>
-          {% elsif publication_year != "" %}
-            {% unless venue_display contains publication_year %}<span class="citation-date">{{ publication_year }}</span>{% endunless %}
-          {% endif %}
-          <span class="citation-reference">{{ publication.id }} · {{ publication_type_label | strip }}</span>
-          {% if has_recognition %}
-            <span class="citation-recognition">{{ publication.recognition.label }}{% if publication.recognition.detail %} · {{ publication.recognition.detail }}{% endif %}</span>
-          {% endif %}
+        {% capture citation_title -%}
+          {% if primary_link -%}
+            <a href="{% unless primary_link.url contains '://' %}{{ base_path }}{% endunless %}{{ primary_link.url }}" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
+          {%- else -%}{{ publication.title }}{%- endif %}
+        {%- endcapture %}
+        {% capture citation_venue -%}
+          {% if publication.venue %}<span class="citation-venue">{{ publication.venue }}</span>{% endif %}
+          {% if has_recognition %}<span class="citation-recognition">{{ publication.recognition.label }}{% if publication.recognition.detail %} · {{ publication.recognition.detail }}{% endif %}</span>{% endif %}
           {% if publication.note %}<span class="citation-note">{{ publication.note }}</span>{% endif %}
           {% for link in publication.links offset:1 %}
-            {% assign link_href = link.url %}
-            {% unless link.url contains "://" %}{% assign link_href = base_path | append: link.url %}{% endunless %}
-            <span><a href="{{ link_href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></span>
+            <span><a href="{% unless link.url contains '://' %}{{ base_path }}{% endunless %}{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></span>
           {% endfor %}
-        </p>
+        {%- endcapture %}
+        <span class="citation-number" title="{{ publication_type_label | strip }}">{{ publication.id }}</span>
+        <h2 class="selected-paper__title">{{ citation_title }}</h2>
+        <time class="citation-year" datetime="{{ publication.year }}">{{ publication.publication_date | default: publication.year }}</time>
+        <p class="selected-paper__authors">{{ publication.authors_html }}</p>
+        <p class="selected-paper__venue-line">{{ citation_venue }}</p>
       </article>
     {% endfor %}
   </div>
