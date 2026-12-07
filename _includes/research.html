@@ -259,6 +259,13 @@
           {% else %}{{ publication.type | replace: "_", " " | capitalize }}
         {% endcase %}
       {% endcapture %}
+      {% assign venue_display = publication.venue %}
+      {% assign publication_year = publication.year | append: "" %}
+      {% if publication.type == "conference" and venue_display and venue_display != empty and publication_year != "" %}
+        {% unless venue_display contains publication_year %}
+          {% assign venue_display = venue_display | append: " " | append: publication_year %}
+        {% endunless %}
+      {% endif %}
       {% assign primary_link = publication.links | first %}
       <article class="research-item selected-paper paper-row" id="paper-{{ publication.id | escape }}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}">
         {% capture citation_title -%}
@@ -267,7 +274,7 @@
           {%- else -%}{{ publication.title }}{%- endif %}
         {%- endcapture %}
         {% capture citation_venue -%}
-          {% if publication.venue %}<span class="citation-venue">{{ publication.venue }}</span>{% endif %}
+          {% if venue_display and venue_display != empty %}<span class="citation-venue">{{ venue_display }}</span>{% endif %}
           {% if has_recognition %}<span class="citation-recognition">{{ publication.recognition.label }}{% if publication.recognition.detail %} · {{ publication.recognition.detail }}{% endif %}</span>{% endif %}
           {% if publication.note %}<span class="citation-note">{{ publication.note }}</span>{% endif %}
           {% for link in publication.links offset:1 %}
