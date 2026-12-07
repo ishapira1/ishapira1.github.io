@@ -110,3 +110,14 @@ body {
   #main:has(> .archive + .sidebar) > .archive { width: 100%; float: none; margin: 0; padding: 0; }
   #main > .archive + .sidebar { clear: both; margin: 24px auto 0; }
 }
+
+.author__avatar .author__pronunciation {
+  margin: 7px 0 0;
+  color: var(--theme-text-muted);
+  font: 400 14px/1.5 var(--reading-family);
+  text-wrap: pretty;
+}
+.author__pronunciation strong {
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -6,7 +6,7 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
-  <div class="author__avatar{% if author.avatar_dark %} author__avatar--paired{% endif %}{% if page.url == "/" %} author__avatar--home{% endif %}">
+  <div id="profile-portrait" class="author__avatar{% if author.avatar_dark %} author__avatar--paired{% endif %}{% if page.url == "/" %} author__avatar--home{% endif %}">
     {% assign portrait = author.avatar %}
     {% unless portrait contains "://" %}{% assign portrait = portrait | prepend: "/images/" | prepend: base_path %}{% endunless %}
     {% capture dimensions %}{% if author.avatar_width and author.avatar_height %} width="{{ author.avatar_width }}" height="{{ author.avatar_height }}"{% endif %}{% endcapture %}
@@ -15,6 +15,9 @@
       {% assign dark_portrait = author.avatar_dark %}
       {% unless dark_portrait contains "://" %}{% assign dark_portrait = dark_portrait | prepend: "/images/" | prepend: base_path %}{% endunless %}
       <img class="author__portrait author__portrait--dark" src="{{ dark_portrait | escape }}" alt="{{ author.name | escape }}"{{ dimensions }}>
+    {% endif %}
+    {% if page.url == "/research/" or page.url == "/projects/" %}
+      <p class="author__pronunciation">Itai is pronounced <strong>ee-TIE</strong> (like the letter E followed by “tie”)</p>
     {% endif %}
   </div>
 
