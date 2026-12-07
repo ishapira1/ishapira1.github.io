@@ -16,17 +16,15 @@
       {% unless dark_portrait contains "://" %}{% assign dark_portrait = dark_portrait | prepend: "/images/" | prepend: base_path %}{% endunless %}
       <img class="author__portrait author__portrait--dark" src="{{ dark_portrait | escape }}" alt="{{ author.name | escape }}"{{ dimensions }}>
     {% endif %}
-    {% if page.url == "/research/" or page.url == "/projects/" %}
-      <p class="author__pronunciation">Itai is pronounced <strong>ee-TIE</strong> (like the letter E followed by “tie”)</p>
-    {% endif %}
   </div>
 
-  {% unless page.url == "/" %}
-    <div class="author__content">
-      <h3 class="author__name">{{ author.name }}</h3>
-      {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
-    </div>
-  {% endunless %}
+  <div class="author__content">
+    <h3 class="author__name">{{ author.name }}</h3>
+    {% if page.url == "/" or page.url == "/research/" or page.url == "/projects/" %}
+      <p class="author__pronunciation">Itai is pronounced <strong>ee-TIE</strong> (like the letter E followed by “tie”)</p>
+    {% endif %}
+    {% if author.bio and page.url != "/" %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+  </div>
 
   <div class="author__urls-wrapper">
     <button class="btn btn--inverse">Links</button>

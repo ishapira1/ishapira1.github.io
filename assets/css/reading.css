@@ -111,13 +111,23 @@ body {
   #main > .archive + .sidebar { clear: both; margin: 24px auto 0; }
 }
 
-.author__avatar .author__pronunciation {
-  margin: 7px 0 0;
+.sidebar .author__avatar:has(+ .author__content .author__pronunciation) { margin-bottom: 8px; }
+.sidebar .author__content:has(.author__pronunciation) {
+  width: var(--profile-portrait-width);
+  text-align: start;
+}
+.sidebar .author__name:has(+ .author__pronunciation) { margin: 0; }
+.author__content .author__pronunciation {
+  margin: 4px 0 7px;
   color: var(--theme-text-muted);
-  font: 400 14px/1.5 var(--reading-family);
+  font: 400 12px/1.5 var(--reading-family);
   text-wrap: pretty;
 }
+.author__pronunciation + .author__bio { margin-top: 0; }
 .author__pronunciation strong {
   font-weight: 700;
   white-space: nowrap;
+}
+@media (max-width: 924px) {
+  .sidebar > [itemscope]:has(.author__pronunciation) { grid-template-columns: var(--profile-portrait-width); }
 }

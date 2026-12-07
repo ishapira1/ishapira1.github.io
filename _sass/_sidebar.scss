@@ -154,12 +154,16 @@
   display: block;
 }
 
+.sidebar > [itemscope] {
+  --profile-portrait-width: clamp(208px, calc(60vw + 16px), 250px);
+  @include breakpoint($large) { --profile-portrait-width: 172px; }
+  @include breakpoint($x-large) { --profile-portrait-width: 240px; }
+}
+
 .author__avatar--paired {
-  --mobile-portrait: clamp(208px, calc(60vw + 16px), 250px);
-  width: var(--mobile-portrait);
-  min-width: var(--mobile-portrait);
-  @include breakpoint($large) { width: 172px; min-width: 0; }
-  @include breakpoint($x-large) { width: 240px; }
+  width: var(--profile-portrait-width);
+  min-width: var(--profile-portrait-width);
+  @include breakpoint($large) { min-width: 0; }
 }
 
 .author__content {
