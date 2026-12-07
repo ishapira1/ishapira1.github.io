@@ -283,7 +283,7 @@
         {%- endcapture %}
         <span class="citation-number" title="{{ publication_type_label | strip }}">{{ publication.id }}</span>
         <h2 class="selected-paper__title">{{ citation_title }}</h2>
-        <time class="citation-year" datetime="{{ publication.year }}">{{ publication.publication_date | default: publication.year }}</time>
+        <time class="citation-year" datetime="{{ publication.year }}">{{ publication.year }}</time>
         <p class="selected-paper__authors">{{ publication.authors_html }}</p>
         <p class="selected-paper__venue-line">{{ citation_venue }}</p>
       </article>
