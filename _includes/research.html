@@ -267,7 +267,7 @@
         {% endunless %}
       {% endif %}
       {% assign primary_link = publication.links | first %}
-      <article class="research-item selected-paper paper-row" id="paper-{{ publication.id | escape }}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}">
+      <article class="research-item selected-paper paper-row" id="paper-{{ publication.id | escape }}" data-publication-item data-type="{{ publication.type }}" data-year="{{ publication.year }}" data-cite-venue="{{ publication.venue | escape }}">
         {% capture citation_title -%}
           {% if primary_link -%}
             <a href="{% unless primary_link.url contains '://' %}{{ base_path }}{% endunless %}{{ primary_link.url }}" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
@@ -297,3 +297,103 @@
 </div>
 {% if scrollable %}</div>{% endif %}
 {% endif %}
+
+{% comment %}Paper citation controls{% endcomment %}
+{% if scrollable %}
+<dialog id="paper-citation" class="paper-citation" aria-labelledby="paper-citation-heading">
+  <h2 id="paper-citation-heading">Cite this paper</h2>
+  <p class="paper-citation-title"></p>
+  <label for="paper-bibtex">BibTeX</label>
+  <textarea id="paper-bibtex" rows="9" readonly spellcheck="false"></textarea>
+  <div class="citation-actions">
+    <button type="button" data-copy-bib>Copy BibTeX</button>
+    <a data-download-bib>Download .bib</a>
+    <button type="button" data-close-citation>Close</button>
+  </div>
+  <p class="citation-feedback" role="status"></p>
+</dialog>
+<script>
+(function () {
+  const dialog = document.getElementById("paper-citation");
+  const list = document.getElementById("publication-list");
+  if (!list || !dialog || !dialog.showModal) return;
+  const field = dialog.querySelector("textarea");
+  const download = dialog.querySelector("[data-download-bib]");
+  const feedback = dialog.querySelector("[role=status]");
+  const copy = dialog.querySelector("[data-copy-bib]");
+  const rows = Array.from(list.querySelectorAll("[data-publication-item]"));
+  if (!rows.length) return;
+  const text = node => node ? node.textContent.trim().replace(/\s+/g, " ") : "";
+  const tex = value => value.replace(/[&%#$_{}]/g, char => "\\" + char);
+  const types = {conference: "inproceedings", journal: "article"};
+  const venueFields = {conference: "booktitle", journal: "journal"};
+  const canonical = {{ site.author.uri | jsonify }};
+  let downloadURL;
+
+  function setCitation(row) {
+    const authors = row.querySelector(".selected-paper__authors").cloneNode(true);
+    authors.querySelectorAll(".auth-marker, sup").forEach(mark => mark.remove());
+    const names = text(authors).split(/\s*,\s*/).filter(Boolean);
+    const title = text(row.querySelector(".selected-paper__title"));
+    const link = row.querySelector(".selected-paper__title a");
+    const venue = row.dataset.citeVenue;
+    const year = row.dataset.year;
+    const type = row.dataset.type;
+    const surname = (names[0] || "paper").split(" ").pop().normalize("NFD").replace(/[^a-zA-Z]/g, "").toLowerCase();
+    const key = surname + year + row.id.slice(6).toLowerCase();
+    const fields = [["title", "{" + tex(title) + "}"], ["author", names.map(tex).join(" and ")]];
+    if (venue) fields.push([venueFields[type] || "howpublished", tex(venue)]);
+    if (year) fields.push(["year", year]);
+    if (link) fields.push(["url", new URL(link.getAttribute("href"), canonical).href]);
+    field.value = "@" + (types[type] || "misc") + "{" + key + ",\n" +
+      fields.map(([name, value]) => "  " + name + " = {" + value + "}").join(",\n") + "\n}\n";
+    field.setSelectionRange(0, 0);
+    field.scrollTop = 0;
+    if (downloadURL) URL.revokeObjectURL(downloadURL);
+    downloadURL = URL.createObjectURL(new Blob([field.value], {type: "application/x-bibtex;charset=utf-8"}));
+    download.href = downloadURL;
+    download.download = key + ".bib";
+    feedback.textContent = "";
+  }
+  function citeButton(label, description) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "paper-cite";
+    button.textContent = label;
+    button.title = description;
+    button.setAttribute("aria-label", description);
+    button.setAttribute("aria-controls", dialog.id);
+    button.setAttribute("aria-haspopup", "dialog");
+    return button;
+  }
+  for (const row of rows) {
+    const title = text(row.querySelector(".selected-paper__title"));
+    const button = citeButton("Cite", "Cite " + title);
+    row.querySelector(".selected-paper__venue-line").append(button);
+    button.addEventListener("click", function () {
+      setCitation(row);
+      dialog.querySelector(".paper-citation-title").textContent = title;
+      dialog.showModal();
+      copy.focus();
+    });
+  }
+  copy.addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      feedback.textContent = "Copied to clipboard.";
+    } catch {
+      field.focus();
+      field.select();
+      feedback.textContent = "BibTeX selected. Use your device’s Copy command.";
+    }
+  });
+  dialog.querySelector("[data-close-citation]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", function () {
+    URL.revokeObjectURL(downloadURL);
+    downloadURL = null;
+    download.removeAttribute("href");
+  });
+})();
+</script>
+{% endif %}
+{% comment %}End paper citation controls{% endcomment %}
