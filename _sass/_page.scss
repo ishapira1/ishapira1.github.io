@@ -35,12 +35,11 @@
 }
 
 .page--home {
-  @include breakpoint($large) {
-    width: 78.3050847458%;
-    margin-right: 0;
-    padding-left: 4.2372881356%;
-    padding-right: 12%;
-  }
+  width: 100%;
+  max-width: 1020px;
+  float: none;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .project-grid {

@@ -11,11 +11,12 @@ redirect_from:
 
 <section class="home-hero" id="home-intro">
   <h1 class="home-hero__name">{{ site.author.name }}</h1>
+  <p class="home-hero__lede">
+    I'm a PhD Candidate in Computer Science at Harvard. I am privileged to be advised by
+    <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Prof. Ariel D. Procaccia</a>.
+  </p>
+  {% include sidebar.html %}
   <div class="about-bio">
-    <p class="home-hero__lede">
-      I'm a PhD Candidate in Computer Science at Harvard. I am privileged to be advised by
-      <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Prof. Ariel D. Procaccia</a>.
-    </p>
     <p>
       I’m interested in AI alignment. I study how human goals and values become training objectives, and how optimization toward those objectives shapes AI behavior. I’m interested in understanding the limitations of current alignment methods and developing better ones. I think about how AI can learn from our judgments (i) without inheriting their flaws (e.g., sycophancy), (ii) when those judgments conflict (pluralistic alignment), and (iii) when what we approve of differs from what ultimately serves us (multi-turn alignment).
     </p>

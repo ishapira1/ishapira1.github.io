@@ -46,7 +46,12 @@ body {
   #main .project-group__title { font-size: 22px; }
 }
 #main .about-bio { max-width: var(--bio-width, 72ch); }
-#main .home-hero__lede { max-width: calc(var(--bio-width, 72ch) * .94); }
+#main .home-hero__lede {
+  max-width: calc(var(--bio-width, 72ch) * .94);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 29px;
+}
 #main :is(.archive > p, .project-description, .page__content > p) { font-size: 16px; font-weight: 400; line-height: 1.6; }
 #main .about-bio p { font-size: 17px; font-weight: 400; line-height: 29px; }
 #main .about-bio p + p { margin-top: 18px; }
