@@ -218,3 +218,7 @@
 #publication-list .paper-row > .selected-paper__title { grid-column: 2; grid-row: 1; }
 #publication-list .paper-row > :is(.selected-paper__authors, .selected-paper__venue-line) { grid-column: 2 / -1; }
 /* End research citations */
+
+/* Publication list layout */
+#main #publication-list { background-color: var(--theme-bg); }
+/* End publication list layout */
