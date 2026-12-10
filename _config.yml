@@ -176,6 +176,10 @@ defaults:
     values:
       layout: single
       author_profile: true
+  - scope:
+      path: "files/shared/Itai_Shapira_Statement_of_Interest.pdf"
+    values:
+      sitemap: false
 
 # Sass/SCSS
 sass:
