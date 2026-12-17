@@ -1,0 +1,48 @@
+{% assign paper = include.paper %}
+{% assign ref = paper.citation %}
+{% assign paper_title = ref.title | default: paper.title %}
+{% assign final_character = paper_title | slice: -1 %}
+{% assign authors = ref.author | split: ' and ' %}
+{% assign venue = ref.journal | default: ref.booktitle %}
+{% assign entry_type = 'inproceedings' %}
+{% if ref.journal %}{% assign entry_type = 'article' %}{% endif %}
+
+{% comment %}Only bibliographic fields go into the export. The source URL is the Cite link.{% endcomment %}
+{% assign bib_title = paper_title | replace: '’', "'" | prepend: '{' | append: '}' %}
+{% assign bib_authors = ref.author | replace: 'ö', '{\"o}' | replace: 'ü', '{\"u}' %}
+{% assign fields = 'booktitle,journal,series,volume,number,articleno,pages,publisher,doi' | split: ',' %}
+{% assign open_brace = '{' %}
+{% assign close_brace = '}' %}
+{% capture bibtex -%}
+@{{ entry_type }}{{ open_brace }}{{ ref.key }},
+  title = {{ open_brace }}{{ bib_title }}{{ close_brace }},
+  author = {{ open_brace }}{{ bib_authors }}{{ close_brace }},{% for field in fields %}{% if ref[field] %}
+  {{ field }} = {{ open_brace }}{{ ref[field] }}{{ close_brace }},{% endif %}{% endfor %}
+  year = {{ open_brace }}{{ paper.year }}{{ close_brace }}
+}
+{% endcapture %}
+<dialog class="paper-citation" id="cite-{{ paper.id }}" aria-labelledby="cite-heading-{{ paper.id }}">
+  <h2 id="cite-heading-{{ paper.id }}">Cite this paper</h2>
+  <p class="paper-reference">
+    {% for author in authors -%}
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">{{ author | split: ', ' | reverse | join: ' ' | escape }}</span></span>
+      {%- unless forloop.last %}, {% if forloop.rindex == 2 %}and {% endif %}{% endunless %}
+    {%- endfor %}
+    ({{ paper.year }}).
+    <strong itemprop="name">{{ paper_title | escape }}</strong>{% unless final_character == '?' %}.{% endunless %}
+    <cite itemprop="isPartOf" itemscope itemtype="https://schema.org/CreativeWork"><span itemprop="name">{{ venue | escape }}</span></cite>
+    {%- if ref.volume and ref.volume != paper.year %}, {% if ref.booktitle %}vol. {% endif %}{{ ref.volume }}{% endif -%}
+    {%- if ref.number %}({{ ref.number }}){% endif -%}
+    {%- if ref.articleno %}, Article {{ ref.articleno }}{% endif -%}
+    {%- if ref.pages %}, pp. <span itemprop="pagination">{{ ref.pages | replace: '--', '–' }}</span>{% endif %}.
+    {% if ref.doi %}<span class="paper-doi">DOI <span itemprop="identifier">{{ ref.doi }}</span></span>{% endif %}
+  </p>
+  <h3 id="bib-heading-{{ paper.id }}">BibTeX</h3>
+  <pre class="paper-bibtex" tabindex="0" aria-labelledby="bib-heading-{{ paper.id }}">{{ bibtex | escape }}</pre>
+  <div class="citation-actions">
+    <button type="button" data-copy-bib>Copy BibTeX</button>
+    <a data-download-bib download="{{ ref.key }}.bib">Download .bib</a>
+    <button type="button" data-close-citation>Close</button>
+  </div>
+  <p class="citation-feedback" role="status"></p>
+</dialog>

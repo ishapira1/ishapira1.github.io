@@ -7,6 +7,10 @@
     <a href="https://myracheng.github.io/" target="_blank" rel="noopener noreferrer">Myra Cheng</a>,
     <a href="https://orgadhadas.github.io/" target="_blank" rel="noopener noreferrer">Hadas Orgad</a>
   venue: ICLR
+  citation:
+    key: shapira2027sycophancy
+    author: Shapira, Itai and Cheng, Myra and Orgad, Hadas
+    booktitle: International Conference on Learning Representations
   links:
     - label: arXiv
       url: https://arxiv.org/abs/2610.28325
@@ -22,6 +26,10 @@
     <strong>Itai Shapira</strong><sup>†</sup>,
     <a href="https://hpi.de/en/boehmer/team/niclas-boehmer/" target="_blank" rel="noopener noreferrer">Niclas Boehmer</a>
   venue: NeurIPS 2026 Workshop on Foundations of LLM Post-Training in Changing Environments
+  citation:
+    key: dierking2026lost
+    author: Dierking, Jessica and Shapira, Itai and Boehmer, Niclas
+    booktitle: NeurIPS Workshop on Foundations of LLM Post-Training in Changing Environments
   links:
     # Keep /files/default_collpase.pdf available for existing bookmarks and external links.
     - label: arXiv
@@ -37,6 +45,15 @@
     <a href="https://www.gerdusbenade.com/" target="_blank" rel="noopener noreferrer">Gerdus Benadè</a>,
     <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Ariel D. Procaccia</a>
   venue: ICML
+  citation:
+    source: https://proceedings.mlr.press/v306/shapira26a.html
+    key: pmlr-v306-shapira26a
+    author: Shapira, Itai and Benade, Gerdus and Procaccia, Ariel D.
+    booktitle: Proceedings of the 43rd International Conference on Machine Learning
+    series: Proceedings of Machine Learning Research
+    volume: 306
+    pages: 110417--110441
+    publisher: PMLR
   links:
     - label: ICML 2026
       url: https://icml.cc/virtual/2026/poster/63414
@@ -57,11 +74,19 @@
     <strong>Itai Shapira</strong>,
     <a href="https://shirleykzhang.github.io/" target="_blank" rel="noopener noreferrer">Shirley Zhang</a>
   venue: SIGecom Exchanges
+  citation:
+    source: https://www.sigecom.org/exchanges/volume_24/1/HALPERN.pdf
+    key: halpern2026alignment
+    author: Halpern, Daniel and Micha, Evi and Procaccia, Ariel D. and Schiffer, Benjamin and Shapira, Itai and Zhang, Shirley
+    journal: ACM SIGecom Exchanges
+    volume: 24
+    number: 1
+    pages: 47--76
   links:
     # No conference or arXiv link available yet, so keep the PDF as the fallback.
     - label: PDF
       url: /files/ai-alignment-social-choice-perspectives-sigecom-exchanges-2026.pdf
-  publication_date: July 2026
+  publication_date: June 2026
   home_featured: false
 - id: C9
   type: conference
@@ -76,6 +101,15 @@
     <a href="https://people.seas.harvard.edu/~flavio/" target="_blank" rel="noopener noreferrer">Flavio P. Calmon</a>,
     <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Ariel D. Procaccia</a>
   venue: ICML
+  citation:
+    source: https://proceedings.mlr.press/v306/khalaf26a.html
+    key: pmlr-v306-khalaf26a
+    author: Khalaf, Hadi and Wang, Serena Lutong and Halpern, Daniel and Shapira, Itai and Calmon, Flavio and Procaccia, Ariel D.
+    booktitle: Proceedings of the 43rd International Conference on Machine Learning
+    series: Proceedings of Machine Learning Research
+    volume: 306
+    pages: 56796--56827
+    publisher: PMLR
   links:
     - label: ICML 2026
       url: https://icml.cc/virtual/2026/poster/61201
@@ -93,6 +127,13 @@
     <a href="https://sites.google.com/view/hanshao/home" target="_blank" rel="noopener noreferrer">Han Shao</a>,
     <strong>Itai Shapira</strong>
   venue: ICLR
+  citation:
+    source: https://proceedings.iclr.cc/paper_files/paper/2026/hash/44f8a4d7f2de52eda151e11be5fb5088-Abstract-Conference.html
+    key: ICLR2026_44f8a4d7
+    author: Procaccia, Ariel and Shao, Han and Shapira, Itai
+    booktitle: International Conference on Learning Representations
+    volume: 2026
+    pages: 41643--41669
   links:
     - label: ICLR 2026
       url: https://iclr.cc/virtual/2026/poster/10009829
@@ -114,6 +155,16 @@
     <strong>Itai Shapira</strong>,
     <a href="https://scholar.google.com/citations?user=7EWrVYIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Manuel Wüthrich</a>
   venue: Journal of the ACM
+  citation:
+    source: https://dl.acm.org/doi/10.1145/3799709
+    key: fish2026generative
+    author: Fish, Sara and Gölz, Paul and Parkes, David C. and Procaccia, Ariel D. and Rusak, Gili and Shapira, Itai and Wüthrich, Manuel
+    journal: Journal of the ACM
+    volume: 73
+    number: 2
+    articleno: 11
+    pages: 1--52
+    doi: 10.1145/3799709
   links:
     - label: arXiv
       url: https://arxiv.org/abs/2309.01291
@@ -134,6 +185,15 @@
     <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Ariel D. Procaccia</a>,
     <strong>Itai Shapira</strong>
   venue: NeurIPS
+  citation:
+    source: https://proceedings.neurips.cc/paper_files/paper/2025/hash/53dbd7e34fab703a639964e2d3ee9e84-Abstract-Conference.html
+    key: NEURIPS2025_53dbd7e3
+    author: Halpern, Daniel and Micha, Evi and Procaccia, Ariel and Shapira, Itai
+    booktitle: Advances in Neural Information Processing Systems
+    volume: 38
+    pages: 57882--57916
+    publisher: Curran Associates, Inc.
+    doi: 10.52202/085713-1940
   links:
     - label: NeurIPS 2025
       url: https://neurips.cc/virtual/2025/loc/san-diego/poster/116974
@@ -154,6 +214,14 @@
     <a href="https://lucasjanson.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Lucas Janson</a>,
     <a href="https://shamulent.github.io/" target="_blank" rel="noopener noreferrer">Sham Kakade</a>
   venue: ICLR
+  citation:
+    source: https://proceedings.iclr.cc/paper_files/paper/2025/hash/e988664070e9591f93fdcf605f7dc623-Abstract-Conference.html
+    key: ICLR2025_e9886640
+    title: "SOAP: Improving and Stabilizing Shampoo using Adam for Language Modeling"
+    author: Vyas, Nikhil and Morwani, Depen and Zhao, Rosie and Shapira, Itai and Brandfonbrener, David and Janson, Lucas and Kakade, Sham
+    booktitle: International Conference on Learning Representations
+    volume: 2025
+    pages: 93423--93444
   links:
     - label: ICLR 2025
       url: https://iclr.cc/virtual/2025/poster/30183
@@ -176,6 +244,13 @@
     <a href="https://shamulent.github.io/" target="_blank" rel="noopener noreferrer">Sham M. Kakade</a>,
     <a href="https://lucasjanson.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Lucas Janson</a>
   venue: ICLR
+  citation:
+    source: https://proceedings.iclr.cc/paper_files/paper/2025/hash/11332b6b6cf4485b84afadb1352d3a9a-Abstract-Conference.html
+    key: ICLR2025_11332b6b
+    author: Morwani, Depen and Shapira, Itai and Vyas, Nikhil and Malach, Eran and Kakade, Sham and Janson, Lucas
+    booktitle: International Conference on Learning Representations
+    volume: 2025
+    pages: 5802--5822
   links:
     - label: ICLR 2025
       url: https://iclr.cc/virtual/2025/poster/29069
@@ -199,6 +274,15 @@
     <a href="https://vorobeychik.com/" target="_blank" rel="noopener noreferrer">Yevgeniy Vorobeychik</a>,
     <a href="https://jlwu002.github.io/" target="_blank" rel="noopener noreferrer">Junlin Wu</a>
   venue: NeurIPS
+  citation:
+    source: https://proceedings.neurips.cc/paper_files/paper/2024/hash/9328208f88ec69420031647e6ff97727-Abstract-Conference.html
+    key: NEURIPS2024_9328208f
+    author: Ge, Luise and Halpern, Daniel and Micha, Evi and Procaccia, Ariel D. and Shapira, Itai and Vorobeychik, Yevgeniy and Wu, Junlin
+    booktitle: Advances in Neural Information Processing Systems
+    volume: 37
+    pages: 80439--80465
+    publisher: Curran Associates, Inc.
+    doi: 10.52202/079017-2557
   links:
     - label: NeurIPS 2024
       url: https://neurips.cc/virtual/2024/poster/94386
@@ -220,6 +304,15 @@
     <a href="https://procaccia.info/" target="_blank" rel="noopener noreferrer">Ariel D. Procaccia</a>,
     <a href="https://www.cs.cmu.edu/~aarti/" target="_blank" rel="noopener noreferrer">Aarti Singh</a>
   venue: NeurIPS
+  citation:
+    source: https://proceedings.neurips.cc/paper_files/paper/2024/hash/499b12df1531fe8ee0febcf08381f3a4-Abstract-Conference.html
+    key: NEURIPS2024_499b12df
+    author: Pardeshi, Kanad Shrikar and Shapira, Itai and Procaccia, Ariel D. and Singh, Aarti
+    booktitle: Advances in Neural Information Processing Systems
+    volume: 37
+    pages: 41733--41766
+    publisher: Curran Associates, Inc.
+    doi: 10.52202/079017-1320
   links:
     - label: NeurIPS 2024
       url: https://neurips.cc/virtual/2024/poster/96456
@@ -242,6 +335,16 @@
     <a href="https://www.stat.cmu.edu/~aramdas/" target="_blank" rel="noopener noreferrer">Aaditya Ramdas</a>,
     <strong>Itai Shapira</strong>
   venue: NeurIPS
+  citation:
+    source: https://proceedings.neurips.cc/paper_files/paper/2024/hash/7ff7cdb97a08b2511107ee30ef4fb208-Abstract-Conference.html
+    key: NEURIPS2024_7ff7cdb9
+    title: Bias Detection via Signaling
+    author: Chen, Yiling and Lin, Tao and Procaccia, Ariel D. and Ramdas, Aaditya and Shapira, Itai
+    booktitle: Advances in Neural Information Processing Systems
+    volume: 37
+    pages: 69120--69143
+    publisher: Curran Associates, Inc.
+    doi: 10.52202/079017-2208
   links:
     - label: NeurIPS 2024
       url: https://neurips.cc/virtual/2024/poster/96686
@@ -262,6 +365,15 @@
     <strong>Itai Shapira</strong>,
     <a href="https://scholar.google.com/citations?user=7EWrVYIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Manuel Wüthrich</a>
   venue: The ACM Web Conference (WWW)
+  citation:
+    source: https://dl.acm.org/doi/10.1145/3589334.3645713
+    key: baumann2024optimal
+    author: Baumann, Fabian and Halpern, Daniel and Procaccia, Ariel D. and Rahwan, Iyad and Shapira, Itai and Wüthrich, Manuel
+    booktitle: Proceedings of the ACM Web Conference 2024
+    series: WWW '24
+    pages: 288--299
+    publisher: Association for Computing Machinery
+    doi: 10.1145/3589334.3645713
   links:
     - label: WWW'24
       url: https://dl.acm.org/doi/abs/10.1145/3589334.3645713
