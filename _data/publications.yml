@@ -62,7 +62,7 @@
     - label: PDF
       url: /files/ai-alignment-social-choice-perspectives-sigecom-exchanges-2026.pdf
   publication_date: July 2026
-  home_featured: true
+  home_featured: false
 - id: C9
   type: conference
   year: 2026
