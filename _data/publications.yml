@@ -1,17 +1,17 @@
 - id: C12
   type: conference
-  year: 2026
+  year: 2027
   title: Is Sycophancy a Form of In-Context Updating?
   authors_html: >-
     <strong>Itai Shapira</strong>,
     <a href="https://myracheng.github.io/" target="_blank" rel="noopener noreferrer">Myra Cheng</a>,
     <a href="https://orgadhadas.github.io/" target="_blank" rel="noopener noreferrer">Hadas Orgad</a>
-  venue: "Interpretability as a Science: NeurIPS 2026 Workshop"
+  venue: ICLR
   links:
     - label: arXiv
       url: https://arxiv.org/abs/2610.28325
   note:
-  home_featured: false
+  home_featured: true
 - id: C11
   type: conference
   year: 2026
